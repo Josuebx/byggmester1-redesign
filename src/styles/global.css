@@ -7,6 +7,8 @@
   --green-900: #1b3510;
   --green-50: #f1f7ec;
   --green-100: #e3f0d8;
+  --red: #d71a19;            /* handlingsrød fra knappene på byggmester1.no */
+  --red-700: #b31312;
   --ink: #161a14;
   --text: #313131;           /* brødtekst fra originalen */
   --muted: #5d625a;
@@ -63,7 +65,7 @@ p:last-child { margin-bottom: 0; }
 
 /* Knapper */
 .btn {
-  --bg: var(--green-700); --fg: #fff; --bd: var(--green-700);
+  --bg: var(--red); --fg: #fff; --bd: var(--red);
   display: inline-flex; align-items: center; gap: 10px;
   padding: 15px 24px; border-radius: 999px;
   background: var(--bg); color: var(--fg); border: 2px solid var(--bd);
@@ -71,7 +73,7 @@ p:last-child { margin-bottom: 0; }
   transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
 }
 .btn svg { width: 18px; height: 18px; transition: transform .3s var(--ease); }
-.btn:hover { --bg: var(--green-800); --bd: var(--green-800); }
+.btn:hover { --bg: var(--red-700); --bd: var(--red-700); }
 .btn:hover svg { transform: translateX(3px); }
 .btn:active { transform: translateY(1px); }
 .btn--ghost { --bg: transparent; --fg: var(--ink); --bd: var(--line); }
