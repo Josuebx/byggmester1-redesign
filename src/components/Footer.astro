@@ -1,0 +1,92 @@
+---
+import Icon from './Icon.astro';
+import Iso from './Iso.astro';
+import { contact } from '../data/projects';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-top">
+      <div class="f-brand">
+        <img src="/img/logo-white.svg" alt="Byggmester1 – Tore Pettersen" width="190" height="66" loading="lazy" />
+        <p>Byggmester og tømrerbedrift i Arendal siden 1988. Nybygg, tilbygg og renovering – både store og små oppdrag.</p>
+        <div class="f-social">
+          <a href={contact.facebook} target="_blank" rel="noopener" aria-label="Byggmester1 på Facebook"><Icon name="facebook" /></a>
+          <a href={contact.instagram} target="_blank" rel="noopener" aria-label="Byggmester1 på Instagram"><Icon name="instagram" /></a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h3>Kontakt</h3>
+        <ul>
+          <li><a href={`tel:${contact.tel}`}><Icon name="phone" /> {contact.phone}</a></li>
+          <li><a href={`mailto:${contact.email}`}><Icon name="mail" /> {contact.email}</a></li>
+          <li><span><Icon name="pin" /> {contact.address}, {contact.city}</span></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h3>Meny</h3>
+        <ul>
+          <li><a href="/">Hjem</a></li>
+          <li><a class="is-empty">Om oss</a></li>
+          <li><a href="/tjenester">Tjenester</a></li>
+          <li><a class="is-empty">Kontakt oss</a></li>
+          <li><a href="/referanser">Referanser</a></li>
+          <li><a class="is-empty">Bestill huskatalog</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h3>Tjenester</h3>
+        <ul>
+          <li><a href="/tjenester#nybygg">Nybygg</a></li>
+          <li><a href="/tjenester#tilbygg">Tilbygg</a></li>
+          <li><a href="/tjenester#renovering">Renovering</a></li>
+          <li><a href="/tjenester#energi">Energioppgradering</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="f-certs">
+      <span>Medlem og godkjent</span>
+      <div class="f-cert-logos">
+        <img src="/img/byggmesterforbundet.png" alt="Byggmesterforbundet" loading="lazy" />
+        <img src="/img/mester.png" alt="Mesterbrev" loading="lazy" />
+        <img src="/img/bvn.png" alt="Byggebransjens våtromsnorm (BVN)" loading="lazy" />
+        <img src="/img/mesterhus.png" alt="Mesterhus" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="f-bottom">
+      <span>© {year} Byggmester1 AS · Tore Pettersen</span>
+      <a href="#top" class="f-top-link">Til toppen ↑</a>
+    </div>
+  </div>
+  <div class="iso-mark f-iso"><Iso /></div>
+</footer>
+
+<style>
+  .site-footer { position: relative; overflow: hidden; background: var(--green-900); color: rgba(255,255,255,.78); padding-top: clamp(64px, 8vw, 96px); font-size: .96rem; }
+  .site-footer .container { position: relative; z-index: 1; }
+  .f-top { display: grid; grid-template-columns: 1.4fr 1fr .8fr .8fr; gap: 48px; }
+  .f-brand img { width: 190px; height: auto; margin-bottom: 22px; }
+  .f-brand p { max-width: 36ch; }
+  .f-social { display: flex; gap: 10px; margin-top: 22px; }
+  .f-social a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); color: #fff; transition: background .25s, color .25s, border-color .25s, transform .3s var(--ease); }
+  .f-social a:hover { background: var(--green); border-color: var(--green); color: var(--ink); transform: translateY(-3px); }
+  .f-social :global(svg) { width: 18px; height: 18px; }
+  .f-col h3 { color: #fff; font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 18px; }
+  .f-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .f-col a, .f-col span { display: inline-flex; align-items: center; gap: 10px; color: rgba(255,255,255,.78); text-decoration: none; transition: color .2s, transform .3s var(--ease); }
+  .f-col a[href]:hover { color: var(--green); transform: translateX(3px); }
+  .f-col a.is-empty { cursor: default; }
+  .f-col :global(svg) { width: 16px; height: 16px; color: var(--green); flex: none; }
+  .f-certs { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 64px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.12); }
+  .f-certs > span { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: rgba(255,255,255,.55); }
+  .f-cert-logos { display: flex; gap: 12px; flex-wrap: wrap; }
+  .f-cert-logos img { height: 52px; width: auto; background: #fff; padding: 8px 12px; border-radius: 8px; }
+  .f-bottom { display: flex; justify-content: space-between; gap: 16px; padding-block: 28px; margin-top: 28px; border-top: 1px solid rgba(255,255,255,.12); font-size: .86rem; color: rgba(255,255,255,.55); }
+  .f-top-link { color: rgba(255,255,255,.7); text-decoration: none; }
+  .f-top-link:hover { color: var(--green); }
+  .f-iso { right: -60px; bottom: -10px; width: min(620px, 70vw); color: rgba(105,175,54,.09); }
+  @media (max-width: 960px) { .f-top { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .f-top { grid-template-columns: 1fr; } .f-bottom { flex-direction: column; } }
+</style>

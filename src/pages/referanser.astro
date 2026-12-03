@@ -1,0 +1,280 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Iso from '../components/Iso.astro';
+import { projects, categories, contact } from '../data/projects';
+
+const label = Object.fromEntries(categories.map((c) => [c.id, c.label])) as Record<string, string>;
+const filters = [{ id: 'alle', label: 'Alle', n: projects.length }, ...categories.map((c) => ({ id: c.id, label: c.label, n: projects.filter((p) => p.category === c.id).length }))];
+const data = projects.map((p) => ({ ...p, label: label[p.category] }));
+---
+<Base title="Referanser – Prosjekter i Arendal | Byggmester1" description="Et utvalg av nybygg, tilbygg og renoveringsprosjekter Byggmester1 har gjennomført i og rundt Arendal." current="referanser">
+
+  <section class="page-hero">
+    <div class="container rh-grid">
+      <div>
+        <nav class="breadcrumb" aria-label="Brødsmuler"><a href="/">Hjem</a><span>/</span><span>Referanser</span></nav>
+        <p class="eyebrow reveal">Referanser</p>
+        <h1 class="reveal" data-delay="1">Prosjekter fra Arendal og omegn</h1>
+      </div>
+      <p class="lead reveal" data-delay="2">Fra hytta på Bjellandstrand til taket på Drømmevika barnehage. Her er et utvalg av oppdragene vi har gjennomført – ofte i tett samarbeid med regionens arkitekter.</p>
+    </div>
+  </section>
+
+  <section class="refs-section">
+    <div class="container">
+      <div class="filters" role="tablist" aria-label="Filtrer prosjekter">
+        {filters.map((f, i) => (
+          <button role="tab" class:list={['chip', { 'is-active': i === 0 }]} aria-selected={i === 0 ? 'true' : 'false'} data-filter={f.id}>
+            {f.label}<em>{f.n}</em>
+          </button>
+        ))}
+      </div>
+
+      <ul class="grid" data-grid>
+        {projects.map((p, i) => (
+          <li class:list={['card', 'reveal', { 'card--wide': i === 0 }]} data-cat={p.category} data-delay={String(i % 3)}>
+            <button class="card-btn" data-open={p.slug} aria-haspopup="dialog">
+              <span class="img-frame card-img"><img src={p.cover} alt={p.heading} loading={i < 3 ? 'eager' : 'lazy'} /></span>
+              <span class="card-body">
+                <span class="card-top"><span class="tag">{label[p.category]}</span><span class="place"><Icon name="pin" /> {p.place}</span></span>
+                <span class="card-title">{p.heading}</span>
+                <span class="card-ex">{p.excerpt}</span>
+                <span class="card-foot"><span class="link-arrow">Se prosjektet <Icon name="arrow" /></span><span class="count">{p.images.length} bilder</span></span>
+              </span>
+            </button>
+          </li>
+        ))}
+        <li class="card card-cta" data-cta>
+          <div class="cta-card">
+            <span class="cta-ic"><Icon name="plus" /></span>
+            <span class="cta-k">Ditt prosjekt neste?</span>
+            <p>Fortell oss hva du drømmer om – nybygg, tilbygg eller renovering. Vi tar gjerne en prat.</p>
+            <a class="btn btn--dark" href={`tel:${contact.tel}`}><Icon name="phone" /> Ring {contact.phone}</a>
+            <div class="iso-mark cta-card-iso"><Iso /></div>
+          </div>
+        </li>
+      </ul>
+      <p class="empty" data-empty hidden>Ingen prosjekter i denne kategorien ennå.</p>
+    </div>
+  </section>
+
+  <section class="section quote-r">
+    <div class="container qr-grid">
+      <div class="img-frame qr-img reveal"><img src="/img/proj/img-1005-kopi-scaled.webp" alt="Renovert hus ved sjøen på Revesand" loading="lazy" /></div>
+      <figure class="reveal" data-delay="1">
+        <blockquote>«Tore Pettersen og hans team leverte kvalitet i arbeidet, god oppfølgning og de lettet kommunikasjonen med arkitekt. Vi følte oss rett og slett godt ivaretatt gjennom hele prosessen.»</blockquote>
+        <figcaption><strong>Rune Olav Pedersen</strong><span>Totalrenovering av familielandsted, Tromøya</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <dialog class="modal" data-modal aria-labelledby="m-title">
+    <div class="m-wrap">
+      <button class="m-close" data-close aria-label="Lukk"><Icon name="close" /></button>
+      <div class="m-gallery">
+        <div class="img-frame m-main"><img data-main src="" alt="" /></div>
+        <div class="m-controls">
+          <button class="m-nav" data-prev aria-label="Forrige bilde"><Icon name="left" /></button>
+          <span class="m-count" data-count>1 / 1</span>
+          <button class="m-nav" data-next aria-label="Neste bilde"><Icon name="right" /></button>
+        </div>
+        <div class="m-thumbs" data-thumbs></div>
+      </div>
+      <div class="m-info">
+        <div class="card-top"><span class="tag" data-tag></span><span class="place" data-place></span></div>
+        <h2 id="m-title" data-title></h2>
+        <div class="m-body" data-body></div>
+        <p class="m-partners" data-partners></p>
+        <div class="m-cta">
+          <p>Planlegger du et lignende prosjekt?</p>
+          <a class="btn" href={`tel:${contact.tel}`}><Icon name="phone" /> Ring {contact.phone}</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <script type="application/json" id="project-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<style>
+  .rh-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: end; }
+  .refs-section { padding-bottom: clamp(72px, 9vw, 120px); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px 10px 18px; border-radius: 99px; border: 1px solid var(--line); background: #fff; font: 600 .95rem var(--font); color: var(--ink); cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+  .chip em { font-style: normal; font-size: .76rem; min-width: 24px; padding: 2px 7px; border-radius: 99px; background: var(--bg-soft); color: var(--muted); transition: background .25s, color .25s; }
+  .chip:hover { border-color: var(--ink); }
+  .chip.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip.is-active em { background: var(--green); color: var(--ink); }
+
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 24px; }
+  .card { transition: opacity .35s var(--ease); }
+  .card[hidden] { display: none; }
+  .card--wide { grid-column: span 2; }
+  .card-btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; width: 100%; height: 100%; }
+  .card-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; border-radius: var(--radius); }
+  .card-img { aspect-ratio: 4/3; }
+  .card--wide .card-img { aspect-ratio: auto; height: 100%; min-height: 0; }
+  .card--wide .card-btn { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: stretch; }
+  .card--wide .card-body { padding-top: 8px; justify-content: center; }
+  .card--wide .card-title { font-size: 1.8rem; }
+  .card-body { display: flex; flex-direction: column; padding-top: 18px; flex: 1; }
+  .card-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .place { display: inline-flex; align-items: center; gap: 4px; font-size: .86rem; color: var(--muted); }
+  .place :global(svg) { width: 15px; height: 15px; color: var(--green-700); }
+  .card-title { display: block; margin-top: 12px; font-size: 1.3rem; font-weight: 800; color: var(--ink); letter-spacing: -0.015em; line-height: 1.2; transition: color .25s; }
+  .card-ex { display: block; margin-top: 8px; color: var(--muted); font-size: .96rem; line-height: 1.55; flex: 1; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+  .count { font-size: .8rem; color: var(--muted); }
+  .card-btn:hover .card-img img { transform: scale(1.05); }
+  .card-btn:hover .card-title { color: var(--green-700); }
+  .card-btn:hover .link-arrow { background-size: 100% 2px; }
+  .card-btn:hover .link-arrow :global(svg) { transform: translateX(4px); }
+  .empty { color: var(--muted); }
+  .cta-card { position: relative; overflow: hidden; height: 100%; min-height: 380px; border-radius: var(--radius); background: var(--green); color: var(--ink); padding: 32px; display: flex; flex-direction: column; align-items: flex-start; }
+  .cta-ic { width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; margin-bottom: auto; transition: transform .4s var(--ease); }
+  .cta-ic :global(svg) { width: 22px; }
+  .cta-card:hover .cta-ic { transform: rotate(90deg); }
+  .cta-k { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 40px; position: relative; z-index: 1; }
+  .cta-card p { margin: 10px 0 22px; position: relative; z-index: 1; }
+  .cta-card .btn { position: relative; z-index: 1; }
+  .cta-card-iso { right: -30px; top: 24px; width: 240px; color: #5c9e2d; }
+
+  .quote-r { background: var(--green-50); }
+  .qr-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
+  .qr-img { aspect-ratio: 1; border-radius: 20px; }
+  .quote-r figure { margin: 0; }
+  .quote-r blockquote { margin: 0; font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.4; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+  .quote-r figcaption { margin-top: 26px; padding-left: 18px; border-left: 3px solid var(--green); display: flex; flex-direction: column; }
+  .quote-r figcaption strong { color: var(--ink); }
+  .quote-r figcaption span { color: var(--muted); font-size: .92rem; }
+
+  /* Modal */
+  .modal { max-width: none; width: min(1200px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 0; border-radius: 20px; background: #fff; color: var(--text); overflow: hidden; }
+  .modal::backdrop { background: rgba(22,26,20,.72); backdrop-filter: blur(4px); }
+  .modal[open] { animation: pop .45s var(--ease); }
+  .modal[open]::backdrop { animation: fade .35s ease; }
+  @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+  @keyframes fade { from { opacity: 0; } }
+  .m-wrap { display: grid; grid-template-columns: 1.4fr 1fr; max-height: calc(100dvh - 48px); }
+  .m-close { position: absolute; top: 16px; right: 16px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; cursor: pointer; color: var(--ink); transition: background .25s, color .25s, transform .35s var(--ease); }
+  .m-close :global(svg) { width: 20px; }
+  .m-close:hover { background: var(--ink); color: #fff; transform: rotate(90deg); }
+  .m-gallery { padding: 20px; background: var(--bg-soft); display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  .m-main { aspect-ratio: 4/3; border-radius: 12px; }
+  .m-main img { transition: opacity .3s ease; }
+  .m-main img.is-loading { opacity: .3; }
+  .m-controls { display: flex; align-items: center; justify-content: space-between; }
+  .m-nav { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; cursor: pointer; color: var(--ink); transition: background .25s, color .25s, border-color .25s; }
+  .m-nav :global(svg) { width: 20px; }
+  .m-nav:hover { background: var(--green); border-color: var(--green); }
+  .m-count { font-weight: 700; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .m-thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .m-thumbs button { flex: none; width: 72px; height: 56px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer; opacity: .6; transition: opacity .2s, border-color .2s; background: none; }
+  .m-thumbs button img { width: 100%; height: 100%; object-fit: cover; }
+  .m-thumbs button:hover { opacity: 1; }
+  .m-thumbs button.is-active { opacity: 1; border-color: var(--green); }
+  .m-info { padding: 40px 36px 32px; overflow-y: auto; }
+  .m-info h2 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); margin: 14px 0 18px; padding-right: 40px; }
+  .m-body p { color: var(--text); }
+  .m-partners { margin-top: 18px; font-size: .88rem; color: var(--muted); font-weight: 600; }
+  .m-partners:empty { display: none; }
+  .m-cta { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+  .m-cta p { font-weight: 700; color: var(--ink); margin-bottom: 12px; }
+
+  @media (max-width: 1000px) {
+    .rh-grid, .qr-grid { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .card--wide .card-btn { grid-template-columns: 1fr; gap: 0; }
+    .card--wide .card-img { aspect-ratio: 16/10; height: auto; }
+    .m-wrap { grid-template-columns: 1fr; overflow-y: auto; }
+    .m-info { overflow: visible; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    .card--wide { grid-column: auto; }
+    .card--wide .card-title { font-size: 1.3rem; }
+    .modal { width: 100%; max-height: 100dvh; height: 100dvh; border-radius: 0; margin: 0; }
+    .m-wrap { max-height: 100dvh; }
+    .m-gallery { padding: 12px; padding-top: 68px; }
+  }
+</style>
+
+<script>
+  type P = { slug: string; heading: string; label: string; place: string; images: string[]; body: string[]; partners?: string; category: string };
+  const data: P[] = JSON.parse(document.getElementById('project-data')!.textContent || '[]');
+  const cats = ['nybygg', 'tilbygg', 'renovering'];
+
+  // Filter
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-grid] .card:not([data-cta])');
+  const empty = document.querySelector('[data-empty]') as HTMLElement;
+  const cta = document.querySelector('[data-cta]') as HTMLElement;
+  function applyFilter(f: string, push = true) {
+    chips.forEach((c) => { const on = c.dataset.filter === f; c.classList.toggle('is-active', on); c.setAttribute('aria-selected', String(on)); });
+    let shown = 0;
+    cards.forEach((card, i) => {
+      const show = f === 'alle' || card.dataset.cat === f;
+      card.hidden = !show; if (show) shown++;
+      card.classList.toggle('card--wide', show && f === 'alle' && i === 0);
+      if (show) card.classList.add('is-in');
+    });
+    empty.hidden = shown > 0;
+    const slots = shown + (f === 'alle' ? 1 : 0);
+    cta.hidden = slots % 3 === 0;
+    if (push) history.replaceState(null, '', f === 'alle' ? location.pathname : `#${f}`);
+  }
+  chips.forEach((c) => c.addEventListener('click', () => applyFilter(c.dataset.filter!)));
+
+  // Modal
+  const modal = document.querySelector('[data-modal]') as HTMLDialogElement;
+  const main = modal.querySelector('[data-main]') as HTMLImageElement;
+  const thumbs = modal.querySelector('[data-thumbs]') as HTMLElement;
+  const count = modal.querySelector('[data-count]') as HTMLElement;
+  let cur: P | null = null; let idx = 0; let prevHash = '';
+  function show(i: number) {
+    if (!cur) return;
+    idx = (i + cur.images.length) % cur.images.length;
+    main.classList.add('is-loading');
+    main.onload = () => main.classList.remove('is-loading');
+    main.src = cur.images[idx]; main.alt = `${cur.heading} – bilde ${idx + 1}`;
+    count.textContent = `${idx + 1} / ${cur.images.length}`;
+    thumbs.querySelectorAll('button').forEach((b, j) => b.classList.toggle('is-active', j === idx));
+    (thumbs.children[idx] as HTMLElement)?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  }
+  function open(slug: string) {
+    const p = data.find((d) => d.slug === slug); if (!p) return;
+    cur = p; prevHash = cats.includes(location.hash.slice(1)) ? location.hash : '';
+    (modal.querySelector('[data-tag]') as HTMLElement).textContent = p.label;
+    (modal.querySelector('[data-place]') as HTMLElement).textContent = p.place;
+    (modal.querySelector('[data-title]') as HTMLElement).textContent = p.heading;
+    (modal.querySelector('[data-body]') as HTMLElement).innerHTML = p.body.map((t) => `<p>${t}</p>`).join('');
+    (modal.querySelector('[data-partners]') as HTMLElement).textContent = p.partners || '';
+    thumbs.innerHTML = p.images.map((src, j) => `<button aria-label="Vis bilde ${j + 1}"><img src="${src}" alt="" loading="lazy"></button>`).join('');
+    thumbs.querySelectorAll('button').forEach((b, j) => b.addEventListener('click', () => show(j)));
+    if (!modal.open) modal.showModal();
+    document.documentElement.style.overflow = 'hidden';
+    show(0);
+    (modal.querySelector('.m-info') as HTMLElement).scrollTop = 0;
+    history.replaceState(null, '', `#${slug}`);
+  }
+  modal.addEventListener('close', () => { document.documentElement.style.overflow = ''; history.replaceState(null, '', location.pathname + prevHash); });
+  modal.querySelector('[data-close]')!.addEventListener('click', () => modal.close());
+  modal.querySelector('[data-prev]')!.addEventListener('click', () => show(idx - 1));
+  modal.querySelector('[data-next]')!.addEventListener('click', () => show(idx + 1));
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+  modal.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+  document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((b) => b.addEventListener('click', () => open(b.dataset.open!)));
+
+  // Hash: #kategori filtrerer, #prosjekt åpner
+  function fromHash() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (cats.includes(h)) { if (modal.open) modal.close(); applyFilter(h, false); }
+    else if (data.some((d) => d.slug === h)) open(h);
+    else if (!h) applyFilter('alle', false);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+</script>

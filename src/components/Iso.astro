@@ -1,0 +1,9 @@
+---
+import { isoPath, isoViewBox } from '../data/iso';
+interface Props { class?: string; title?: string }
+const { class: cls = '', title } = Astro.props;
+---
+<svg class={cls} viewBox={isoViewBox} xmlns="http://www.w3.org/2000/svg" aria-hidden={title ? undefined : 'true'} role={title ? 'img' : undefined}>
+  {title && <title>{title}</title>}
+  <path fill="currentColor" fill-rule="evenodd" d={isoPath} />
+</svg>

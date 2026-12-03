@@ -1,0 +1,267 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Iso from '../components/Iso.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { projects, team } from '../data/projects';
+
+const bySlug = (s: string) => projects.find((p) => p.slug === s)!;
+const services = [
+  {
+    id: 'nybygg', n: '01', title: 'Nybygg', icon: 'home', img: '/img/nybygg.webp', alt: 'Nybygget bolig i skjærgården',
+    intro: 'Vi setter opp nye eneboliger og hytter – både arkitekttegnede prosjekter og boliger fra Mesterhus-katalogen.',
+    text: 'Vi følger prosjektet fra grunnmur til nøkkeloverlevering, og koordinerer elektriker, rørlegger, blikkenslager og de andre faggruppene underveis. Du har én kontakt å forholde deg til.',
+    bullets: ['Eneboliger og rekkehus', 'Hytter og fritidsboliger', 'Mesterhus fra katalog'],
+    refs: ['idyllisk-feriehus', 'sommerfrydtunet'],
+  },
+  {
+    id: 'tilbygg', n: '02', title: 'Tilbygg', icon: 'ruler', img: '/img/tilbygg.webp', alt: 'Tilbygg med kledning av malmfuru',
+    intro: 'Små tilbygg, større tilbygg og store tilbygg – når huset trenger mer plass, lys eller utsikt.',
+    text: 'Vi har bygd kvister og takopplett i mange varianter, loftstuer og takterrasser. Vi har god kontakt med flere av regionens arkitektkontorer, så vi får stadig «bryne oss» på deres kreative streker.',
+    bullets: ['Tilbygg i alle størrelser', 'Kvister og takopplett', 'Loftstue og takterrasse'],
+    refs: ['tilbygg-byfjorden', 'loftstue'],
+  },
+  {
+    id: 'renovering', n: '03', title: 'Renovering', icon: 'hammer', img: '/img/renovering.webp', alt: 'Renovert hvitt hus ved sjøen',
+    intro: 'Fra små serviceoppdrag som å skifte et råttent kledningsbord, til totalrenovering av hele huset.',
+    text: 'Vi har byttet alt som kan byttes på hus fra 1700-, 1800- og 1900-tallet, og fått spesiallaget lister, paneler, kledninger, dører og vinduer for å kopiere gamle bygningsdeler.',
+    bullets: ['Kledning, tak og takvinduer', 'Dører og vinduer', 'Kjøkken og bad'],
+    refs: ['skjaeret', 'drommevika', 'granehallen'],
+  },
+];
+const advisors = team.filter((m) => m.role.includes('energirådgiver'));
+const done = [
+  'Små serviceoppdrag, f.eks. å skifte et råttent kledningsbord',
+  'Skiftet mange hundre dører og vinduer',
+  'Skiftet kledning, lagt nye tak, satt inn takvinduer og bygd kvister/takopplett i mange varianter',
+  'Bygd små tilbygg, større tilbygg og store tilbygg',
+  'Satt opp nye eneboliger og hytter',
+  'Byttet alt som kan byttes på hus fra 1700-, 1800- og 1900-tallet',
+  'Fått spesiallaget lister, paneler, kledninger, dører og vinduer for å kopiere gamle bygningsdeler',
+  'Satt opp mer enn hundre kjøkkeninnredninger',
+  'Pusset opp mange titalls bad',
+  'Lagt over 100 000 takstein',
+];
+---
+<Base title="Tjenester – Nybygg, tilbygg og renovering i Arendal | Byggmester1" description="Byggmester1 i Arendal tar oppdrag innen nybygg, tilbygg, renovering og energioppgradering. Vi koordinerer alle faggrupper." current="tjenester">
+
+  <section class="page-hero">
+    <div class="container ph-grid">
+      <div>
+        <nav class="breadcrumb" aria-label="Brødsmuler"><a href="/">Hjem</a><span>/</span><span>Tjenester</span></nav>
+        <p class="eyebrow reveal">Tjenester</p>
+        <h1 class="reveal" data-delay="1">Det samme som vi alltid har gjort.</h1>
+        <p class="lead reveal" data-delay="2">Nybygg, tilbygg og renovering – store og små oppdrag. I tillegg fokuserer vi mye på energioppgradering av boliger.</p>
+      </div>
+      <ul class="ph-jump">
+        {[...services.map((s) => ({ id: s.id, n: s.n, title: s.title, icon: s.icon })), { id: 'energi', n: '04', title: 'Energioppgradering', icon: 'leaf' }].map((s, i) => (
+          <li class="reveal" data-delay={String(i)}>
+            <a href={`#${s.id}`}>
+              <span class="ph-ic"><Icon name={s.icon} /></span>
+              <span class="ph-t"><small>{s.n}</small>{s.title}</span>
+              <Icon name="arrow" class="ph-ar" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div class="subnav" data-subnav>
+    <div class="container subnav-inner">
+      <a href="#nybygg">Nybygg</a>
+      <a href="#tilbygg">Tilbygg</a>
+      <a href="#renovering">Renovering</a>
+      <a href="#energi">Energioppgradering</a>
+      <a href="#erfaring">Erfaring</a>
+      <a href="#film">Film</a>
+    </div>
+  </div>
+
+  {services.map((s, i) => (
+    <section id={s.id} class:list={['svc', { 'svc--flip': i % 2 === 1 }]} data-spy>
+      <div class="container svc-grid">
+        <div class="img-frame svc-img reveal"><img src={s.img} alt={s.alt} loading={i === 0 ? 'eager' : 'lazy'} width="1280" height="853" /></div>
+        <div class="svc-copy">
+          <p class="svc-n reveal">{s.n} — Tjeneste</p>
+          <h2 class="reveal" data-delay="1">{s.title}</h2>
+          <p class="svc-intro reveal" data-delay="1">{s.intro}</p>
+          <p class="reveal" data-delay="2">{s.text}</p>
+          <ul class="svc-bullets reveal" data-delay="2">
+            {s.bullets.map((b) => <li><Icon name="check" /> {b}</li>)}
+          </ul>
+          <div class="svc-refs reveal" data-delay="3">
+            <span>Fra referansene</span>
+            <div class="svc-ref-list">
+              {s.refs.map((r) => {
+                const p = bySlug(r);
+                return (
+                  <a href={`/referanser#${p.slug}`} class="svc-ref">
+                    <span class="img-frame"><img src={p.cover} alt="" loading="lazy" /></span>
+                    <span><strong>{p.title}</strong><small>{p.place}</small></span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section id="energi" class="energy" data-spy>
+    <div class="container energy-grid">
+      <div>
+        <p class="eyebrow eyebrow--light reveal">04 — Energioppgradering</p>
+        <h2 class="reveal" data-delay="1">Energismarte boliger, med støtte fra Enova</h2>
+        <p class="reveal" data-delay="2">Tre av oss har tatt kurs i energieffektivisering av boliger og er alle godkjent av Enova og oppført i Enovas rådgiverregister.</p>
+        <p class="reveal" data-delay="2"><a href="https://www.enova.no/" target="_blank" rel="noopener">Enova</a> har mange støtteordninger for dem som ønsker energismarte boliger, både når det gjelder energirådgivning, oppgradering av bolig og energitiltak. Vi hjelper deg å finne ut hva som lønner seg for ditt hus.</p>
+        <a class="btn btn--light reveal" data-delay="3" href="https://www.enova.no/" target="_blank" rel="noopener">Les om Enovas støtteordninger <Icon name="arrow-up-right" /></a>
+      </div>
+      <ul class="advisors">
+        {advisors.map((a, i) => (
+          <li class="reveal" data-delay={String(i + 1)}>
+            <div class="img-frame"><img src={`/img/team/${a.img}.webp`} alt={a.name} loading="lazy" width="600" height="800" /></div>
+            <strong>{a.name}</strong>
+            <span>{a.role}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="iso-mark energy-iso"><Iso /></div>
+  </section>
+
+  <section id="erfaring" class="section section--soft" data-spy>
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Hva har vi gjort tidligere?</p>
+          <h2 class="reveal">Siden 1988 – litt av alt, og mye av mye</h2>
+        </div>
+        <p class="lead reveal" data-delay="1">Vår lange og brede erfaring gjør at vi har kontakter i andre fagfelt. På de aller fleste oppdragene er det vi som koordinerer alle de andre faggruppene.</p>
+      </div>
+      <ol class="done">
+        {done.map((d, i) => (
+          <li class="reveal" data-delay={String(i % 3)}><span>{String(i + 1).padStart(2, '0')}</span><p>{d}</p></li>
+        ))}
+        <li class="done-more reveal"><span>+</span><p>mye, mye, mye mer…</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="film" class="section film" data-spy>
+    <div class="container film-grid">
+      <div>
+        <p class="eyebrow">Se film fra prosjekt</p>
+        <h2 class="reveal">Bli med på byggeplassen</h2>
+        <p class="lead reveal" data-delay="1">Se hvordan vi jobber – fra første hammerslag til ferdig resultat.</p>
+        <a class="link-arrow reveal" data-delay="2" href="/referanser">Se alle referanser <Icon name="arrow" /></a>
+      </div>
+      <div class="video reveal" data-delay="1">
+        <iframe src="https://www.youtube-nocookie.com/embed/RupmZ1v-uUI?rel=0" title="Film fra prosjekt – Byggmester1" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  :global(html) { scroll-padding-top: calc(var(--header-h) + 72px); }
+  .ph-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: end; }
+  .ph-jump { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .ph-jump a { display: grid; grid-template-columns: 48px 1fr 24px; align-items: center; gap: 16px; padding: 14px 18px 14px 14px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); font-weight: 700; transition: border-color .25s, background .25s, transform .35s var(--ease); }
+  .ph-ic { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--green-50); color: var(--green-700); transition: background .25s, color .25s; }
+  .ph-ic :global(svg) { width: 22px; height: 22px; }
+  .ph-t small { display: block; font-size: .75rem; color: var(--green-700); letter-spacing: .12em; }
+  .ph-jump :global(.ph-ar) { width: 20px; color: var(--muted); transition: transform .3s var(--ease), color .25s; }
+  .ph-jump a:hover { border-color: var(--green); background: var(--green-50); transform: translateX(4px); }
+  .ph-jump a:hover .ph-ic { background: var(--green); color: var(--ink); }
+  .ph-jump a:hover :global(.ph-ar) { transform: translateY(3px) rotate(90deg); color: var(--green-700); }
+
+  .subnav { position: sticky; top: var(--header-h); z-index: 40; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); border-block: 1px solid var(--line); }
+  .subnav-inner { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+  .subnav a { flex: none; padding: 8px 16px; border-radius: 99px; text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--muted); transition: background .25s, color .25s; }
+  .subnav a:hover { color: var(--ink); background: var(--bg-soft); }
+  .subnav a.is-active { background: var(--ink); color: #fff; }
+
+  .svc { padding-block: clamp(64px, 8vw, 112px); }
+  .svc + .svc { border-top: 1px solid var(--line); }
+  .svc-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .svc--flip .svc-img { order: 2; }
+  .svc-img { aspect-ratio: 4/3.4; border-radius: 20px; }
+  .svc-img:hover img { transform: scale(1.04); }
+  .svc-n { font-size: .8rem; font-weight: 700; letter-spacing: .16em; color: var(--green-700); text-transform: uppercase; margin-bottom: 12px; }
+  .svc-copy h2 { margin-bottom: 18px; }
+  .svc-intro { font-size: 1.2rem; color: var(--ink); font-weight: 600; line-height: 1.5; }
+  .svc-copy > p { color: var(--muted); }
+  .svc-copy > p.svc-intro { color: var(--ink); }
+  .svc-bullets { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .svc-bullets li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 99px; background: var(--bg-soft); font-weight: 600; font-size: .92rem; color: var(--ink); }
+  .svc-bullets :global(svg) { width: 18px; height: 18px; padding: 3px; border-radius: 50%; background: var(--green); stroke-width: 3; }
+  .svc-refs { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .svc-refs > span { display: block; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin-bottom: 14px; }
+  .svc-ref-list { display: flex; flex-wrap: wrap; gap: 12px; }
+  .svc-ref { display: flex; align-items: center; gap: 12px; padding: 6px 16px 6px 6px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; transition: border-color .25s, transform .35s var(--ease); }
+  .svc-ref .img-frame { width: 54px; height: 54px; border-radius: 8px; }
+  .svc-ref strong { display: block; color: var(--ink); font-size: .95rem; line-height: 1.2; }
+  .svc-ref small { color: var(--muted); font-size: .8rem; }
+  .svc-ref:hover { border-color: var(--green); transform: translateY(-2px); }
+  .svc-ref:hover strong { color: var(--green-700); }
+  .svc-ref:hover img { transform: scale(1.1); }
+
+  .energy { position: relative; overflow: hidden; background: var(--green-900); color: rgba(255,255,255,.82); padding-block: clamp(72px, 9vw, 120px); }
+  .energy h2 { color: #fff; margin-bottom: 22px; max-width: 16ch; }
+  .energy p a { color: var(--green); font-weight: 700; }
+  .energy .btn { margin-top: 18px; }
+  .eyebrow--light { color: var(--green); }
+  .energy-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
+  .advisors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .advisors .img-frame { aspect-ratio: 3/4; margin-bottom: 12px; background: #24401a; }
+  .advisors img { filter: grayscale(1); }
+  .advisors li:hover img { transform: scale(1.05); }
+  .advisors strong { display: block; color: #fff; }
+  .advisors span { display: block; font-size: .84rem; line-height: 1.4; color: rgba(255,255,255,.6); }
+  .energy-iso { left: -50px; bottom: -6px; width: min(560px, 60vw); color: rgba(105,175,54,.1); }
+
+  .done { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .done li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 14px; transition: border-color .25s, transform .35s var(--ease); }
+  .done li > span { font-size: .85rem; font-weight: 800; color: var(--green-700); }
+  .done li p { color: var(--ink); font-weight: 600; line-height: 1.45; }
+  .done li:hover { border-color: var(--green); transform: translateY(-3px); }
+  .done-more { background: var(--green) !important; border-color: var(--green) !important; }
+  .done-more > span { font-size: 1.6rem !important; color: var(--ink) !important; line-height: 1; }
+
+  .film-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; align-items: center; }
+  .film h2 { margin-bottom: 18px; }
+  .film .link-arrow { margin-top: 18px; }
+  .video { aspect-ratio: 16/9; border-radius: 20px; overflow: hidden; background: var(--ink); }
+  .video iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  @media (max-width: 1000px) {
+    .ph-grid, .svc-grid, .energy-grid, .film-grid { grid-template-columns: 1fr; }
+    .svc--flip .svc-img { order: 0; }
+    .done { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .done { grid-template-columns: 1fr; }
+    .advisors { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .advisors span { display: none; }
+  }
+</style>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-subnav] a');
+  const map = new Map<string, HTMLAnchorElement>();
+  links.forEach((a) => map.set(a.getAttribute('href')!.slice(1), a));
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        links.forEach((l) => l.classList.remove('is-active'));
+        const a = map.get(e.target.id);
+        if (a) { a.classList.add('is-active'); const bar = a.parentElement as HTMLElement; bar.scrollTo({ left: a.offsetLeft - 24, behavior: 'smooth' }); }
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('[data-spy]').forEach((s) => spy.observe(s));
+</script>

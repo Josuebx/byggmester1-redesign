@@ -1,0 +1,125 @@
+:root {
+  /* Brand — fra byggmester1.no */
+  --green: #69af36;          /* primærgrønn på nettstedet */
+  --green-logo: #0db02b;     /* grønn i logoen */
+  --green-700: #3f7a1c;      /* mørk variant for tekst/knapper på hvitt (AA) */
+  --green-800: #2e5c14;
+  --green-900: #1b3510;
+  --green-50: #f1f7ec;
+  --green-100: #e3f0d8;
+  --ink: #161a14;
+  --text: #313131;           /* brødtekst fra originalen */
+  --muted: #5d625a;
+  --line: #e3e5e0;
+  --bg: #ffffff;
+  --bg-soft: #f5f5f3;
+
+  --font: 'Open Sans', Arial, sans-serif;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --container: 1240px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --header-h: 84px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 24px); }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3, h4 { color: var(--ink); margin: 0; line-height: 1.12; letter-spacing: -0.02em; font-weight: 800; }
+h1 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); }
+h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+
+.container { width: min(100% - 48px, var(--container)); margin-inline: auto; }
+.section { padding-block: clamp(72px, 10vw, 128px); }
+.section--soft { background: var(--bg-soft); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Eyebrow — speiler den sperrede «TORE PETTERSEN» i logoen */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: .78rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--green-700); margin-bottom: 18px;
+}
+.eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--green); }
+.lead { font-size: clamp(1.08rem, 1.4vw, 1.22rem); color: var(--muted); max-width: 60ch; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 48px; flex-wrap: wrap; }
+.section-head h2 { max-width: 18ch; }
+.section-head .lead { max-width: 46ch; }
+
+/* Knapper */
+.btn {
+  --bg: var(--green-700); --fg: #fff; --bd: var(--green-700);
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 24px; border-radius: 999px;
+  background: var(--bg); color: var(--fg); border: 2px solid var(--bd);
+  font: 700 .98rem/1 var(--font); text-decoration: none; cursor: pointer;
+  transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
+}
+.btn svg { width: 18px; height: 18px; transition: transform .3s var(--ease); }
+.btn:hover { --bg: var(--green-800); --bd: var(--green-800); }
+.btn:hover svg { transform: translateX(3px); }
+.btn:active { transform: translateY(1px); }
+.btn--ghost { --bg: transparent; --fg: var(--ink); --bd: var(--line); }
+.btn--ghost:hover { --bg: var(--ink); --fg: #fff; --bd: var(--ink); }
+.btn--light { --bg: #fff; --fg: var(--ink); --bd: #fff; }
+.btn--light:hover { --bg: var(--ink); --fg: #fff; --bd: var(--ink); }
+.btn--outline-light { --bg: transparent; --fg: #fff; --bd: rgba(255,255,255,.45); }
+.btn--outline-light:hover { --bg: #fff; --fg: var(--ink); --bd: #fff; }
+.btn--dark { --bg: var(--ink); --fg: #fff; --bd: var(--ink); }
+.btn--dark:hover { --bg: #fff; --fg: var(--ink); --bd: #fff; }
+
+.link-arrow {
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-decoration: none;
+  color: var(--green-700); background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  padding-bottom: 2px; transition: background-size .35s var(--ease);
+}
+.link-arrow svg { width: 18px; height: 18px; transition: transform .3s var(--ease); }
+.link-arrow:hover { background-size: 100% 2px; }
+.link-arrow:hover svg { transform: translateX(4px); }
+
+/* Bilder */
+.img-frame { overflow: hidden; border-radius: var(--radius); background: var(--bg-soft); }
+.img-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.is-in { opacity: 1; transform: none; }
+.reveal[data-delay="1"] { transition-delay: .08s; }
+.reveal[data-delay="2"] { transition-delay: .16s; }
+.reveal[data-delay="3"] { transition-delay: .24s; }
+
+/* Isotype som bakgrunnsdetalj */
+.iso-mark { position: absolute; pointer-events: none; color: currentColor; }
+.iso-mark svg { width: 100%; height: auto; display: block; }
+
+/* Sidetopp (undersider) */
+.page-hero { padding-top: clamp(48px, 7vw, 88px); padding-bottom: clamp(40px, 5vw, 64px); position: relative; overflow: hidden; }
+.breadcrumb { display: flex; gap: 8px; font-size: .88rem; color: var(--muted); margin-bottom: 28px; }
+.breadcrumb a { text-decoration: none; color: var(--muted); }
+.breadcrumb a:hover { color: var(--green-700); }
+.page-hero h1 { max-width: 16ch; }
+.page-hero .lead { margin-top: 22px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Kategori-tag */
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--green-800); background: var(--green-100); padding: 4px 10px; border-radius: 99px; line-height: 1.5; }
